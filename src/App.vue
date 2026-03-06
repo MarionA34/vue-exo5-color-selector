@@ -1,47 +1,97 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import colorsList from './assets/data/colorsList.json'
+import { ref } from 'vue'
+
+const selectedColor = ref('rgb(245, 245, 245)')
+
+const copyText = (text) => {
+  navigator.clipboard.writeText(text)
+  alert(`${text} has been copied`)
+}
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
+  <header><h1>Sélectionnez une couleur</h1></header>
 
   <main>
-    <TheWelcome />
+    <div>
+      <div class="palette" v-for="colors in colorsList" :key="colors">
+        <div
+          class="oneColor"
+          v-for="color in colors"
+          :key="color[0]"
+          :style="{ background: color }"
+          :class="{ boxShadow: selectedColor === color }"
+          @click="selectedColor = color"
+        ></div>
+      </div>
+    </div>
+    <div class="secondPart">
+      <p @click="copyText(selectedColor)">{{ selectedColor }}</p>
+      <div
+        class="selectedColor"
+        :style="{ background: selectedColor }"
+        @click="copyText(selectedColor)"
+      ></div>
+    </div>
   </main>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+h1 {
+  font-size: 25px;
+  text-align: center;
+  margin-top: 30px;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+main {
+  display: flex;
+  justify-content: center;
+  margin-top: 70px;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+main > div {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.oneColor {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.boxShadow {
+  box-shadow: 0 0 10px black;
+}
+
+.palette {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.selectedColor {
+  width: 200px;
+  height: 200px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.secondPart {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.secondPart > p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  cursor: pointer;
 }
 </style>
